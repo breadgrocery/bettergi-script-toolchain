@@ -3194,77 +3194,77 @@ export interface MatTypeHost extends ClrHostType<MatType> {
    */
   new (value: number): MatType;
   new (): MatType;
-  /** type depth constants */
+  /** 8 位无符号整数位深（0–255） */
   readonly CV_8U: number;
-  /** type depth constants */
+  /** 8 位有符号整数位深（-128–127） */
   readonly CV_8S: number;
-  /** type depth constants */
+  /** 16 位无符号整数位深（0–65535） */
   readonly CV_16U: number;
-  /** type depth constants */
+  /** 16 位有符号整数位深（-32768–32767） */
   readonly CV_16S: number;
-  /** type depth constants */
+  /** 32 位有符号整数位深 */
   readonly CV_32S: number;
-  /** type depth constants */
+  /** 32 位单精度浮点位深 */
   readonly CV_32F: number;
-  /** type depth constants */
+  /** 64 位双精度浮点位深 */
   readonly CV_64F: number;
-  /** type depth constants */
+  /** 用户自定义位深占位常量 */
   readonly CV_USRTYPE1: number;
-  /** predefined type constants */
+  /** 8 位无符号 1 通道（灰度图） */
   readonly CV_8UC1: MatType;
-  /** predefined type constants */
+  /** 8 位无符号 2 通道 */
   readonly CV_8UC2: MatType;
-  /** predefined type constants */
+  /** 8 位无符号 3 通道（BGR） */
   readonly CV_8UC3: MatType;
-  /** predefined type constants */
+  /** 8 位无符号 4 通道（BGRA） */
   readonly CV_8UC4: MatType;
-  /** predefined type constants */
+  /** 8 位有符号 1 通道 */
   readonly CV_8SC1: MatType;
-  /** predefined type constants */
+  /** 8 位有符号 2 通道 */
   readonly CV_8SC2: MatType;
-  /** predefined type constants */
+  /** 8 位有符号 3 通道 */
   readonly CV_8SC3: MatType;
-  /** predefined type constants */
+  /** 8 位有符号 4 通道 */
   readonly CV_8SC4: MatType;
-  /** predefined type constants */
+  /** 16 位无符号 1 通道 */
   readonly CV_16UC1: MatType;
-  /** predefined type constants */
+  /** 16 位无符号 2 通道 */
   readonly CV_16UC2: MatType;
-  /** predefined type constants */
+  /** 16 位无符号 3 通道 */
   readonly CV_16UC3: MatType;
-  /** predefined type constants */
+  /** 16 位无符号 4 通道 */
   readonly CV_16UC4: MatType;
-  /** predefined type constants */
+  /** 16 位有符号 1 通道 */
   readonly CV_16SC1: MatType;
-  /** predefined type constants */
+  /** 16 位有符号 2 通道 */
   readonly CV_16SC2: MatType;
-  /** predefined type constants */
+  /** 16 位有符号 3 通道 */
   readonly CV_16SC3: MatType;
-  /** predefined type constants */
+  /** 16 位有符号 4 通道 */
   readonly CV_16SC4: MatType;
-  /** predefined type constants */
+  /** 32 位有符号整数 1 通道 */
   readonly CV_32SC1: MatType;
-  /** predefined type constants */
+  /** 32 位有符号整数 2 通道 */
   readonly CV_32SC2: MatType;
-  /** predefined type constants */
+  /** 32 位有符号整数 3 通道 */
   readonly CV_32SC3: MatType;
-  /** predefined type constants */
+  /** 32 位有符号整数 4 通道 */
   readonly CV_32SC4: MatType;
-  /** predefined type constants */
+  /** 32 位浮点 1 通道 */
   readonly CV_32FC1: MatType;
-  /** predefined type constants */
+  /** 32 位浮点 2 通道 */
   readonly CV_32FC2: MatType;
-  /** predefined type constants */
+  /** 32 位浮点 3 通道 */
   readonly CV_32FC3: MatType;
-  /** predefined type constants */
+  /** 32 位浮点 4 通道 */
   readonly CV_32FC4: MatType;
-  /** predefined type constants */
+  /** 64 位浮点 1 通道 */
   readonly CV_64FC1: MatType;
-  /** predefined type constants */
+  /** 64 位浮点 2 通道 */
   readonly CV_64FC2: MatType;
-  /** predefined type constants */
+  /** 64 位浮点 3 通道 */
   readonly CV_64FC3: MatType;
-  /** predefined type constants */
+  /** 64 位浮点 4 通道 */
   readonly CV_64FC4: MatType;
   /**
    * @param value Value

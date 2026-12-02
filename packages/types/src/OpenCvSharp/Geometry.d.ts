@@ -1502,285 +1502,285 @@ export interface ScalarHost extends ClrHostType<Scalar> {
    */
   new (val0: number, val1: number, val2: number): Scalar;
   new (): Scalar;
-  /** #F0F8FF */
+  /** 爱丽丝蓝 #f0f8ff */
   readonly aliceBlue: Scalar;
-  /** #FAEBD7 */
+  /** 古董白 #faebd7 */
   readonly antiqueWhite: Scalar;
-  /** #00FFFF */
+  /** 水绿色 #00ffff */
   readonly aqua: Scalar;
-  /** #7FFFD4 */
+  /** 碧绿色 #7fffd4 */
   readonly aquamarine: Scalar;
-  /** #F0FFFF */
+  /** 天青白 #f0ffff */
   readonly azure: Scalar;
-  /** #F5F5DC */
+  /** 米色 #f5f5dc */
   readonly beige: Scalar;
-  /** #FFE4C4 */
+  /** 陶坯黄 #ffe4c4 */
   readonly bisque: Scalar;
-  /** #000000 */
+  /** 黑色 #000000 */
   readonly black: Scalar;
-  /** #FFEBCD */
+  /** 杏仁白 #ffebcd */
   readonly blanchedAlmond: Scalar;
-  /** #0000FF */
+  /** 蓝色 #0000ff */
   readonly blue: Scalar;
-  /** #8A2BE2 */
+  /** 蓝紫色 #8a2be2 */
   readonly blueViolet: Scalar;
-  /** #A52A2A */
+  /** 棕色 #a52a2a */
   readonly brown: Scalar;
-  /** #DEB887 */
+  /** 原木色 #deb887 */
   readonly burlyWood: Scalar;
-  /** #5F9EA0 */
+  /** 军服蓝 #5f9ea0 */
   readonly cadetBlue: Scalar;
-  /** #7FFF00 */
+  /** 查特酒绿 #7fff00 */
   readonly chartreuse: Scalar;
-  /** #D2691E */
+  /** 巧克力色 #d2691e */
   readonly chocolate: Scalar;
-  /** #FF7F50 */
+  /** 珊瑚红 #ff7f50 */
   readonly coral: Scalar;
-  /** #6495ED */
+  /** 矢车菊蓝 #6495ed */
   readonly cornflowerBlue: Scalar;
-  /** #FFF8DC */
+  /** 玉米丝色 #fff8dc */
   readonly cornsilk: Scalar;
-  /** #DC143C */
+  /** 猩红色 #dc143c */
   readonly crimson: Scalar;
-  /** #00FFFF */
+  /** 青色 #00ffff */
   readonly cyan: Scalar;
-  /** #00008B */
+  /** 深蓝色 #00008b */
   readonly darkBlue: Scalar;
-  /** #008B8B */
+  /** 深青色 #008b8b */
   readonly darkCyan: Scalar;
-  /** #B8860B */
+  /** 深秋麒麟黄 #b8860b */
   readonly darkGoldenrod: Scalar;
-  /** #A9A9A9 */
+  /** 深灰色 #a9a9a9 */
   readonly darkGray: Scalar;
-  /** #006400 */
+  /** 深绿色 #006400 */
   readonly darkGreen: Scalar;
-  /** #BDB76B */
+  /** 深卡其色 #bdb76b */
   readonly darkKhaki: Scalar;
-  /** #8B008B */
+  /** 深洋红色 #8b008b */
   readonly darkMagenta: Scalar;
-  /** #556B2F */
+  /** 深橄榄绿 #556b2f */
   readonly darkOliveGreen: Scalar;
-  /** #FF8C00 */
+  /** 深橙色 #ff8c00 */
   readonly darkOrange: Scalar;
-  /** #9932CC */
+  /** 深兰花紫 #9932cc */
   readonly darkOrchid: Scalar;
-  /** #8B0000 */
+  /** 深红色 #8b0000 */
   readonly darkRed: Scalar;
-  /** #E9967A */
+  /** 深鲑鱼红 #e9967a */
   readonly darkSalmon: Scalar;
-  /** #8FBC8F */
+  /** 深海藻绿 #8fbc8f */
   readonly darkSeaGreen: Scalar;
-  /** #483D8B */
+  /** 深石板蓝 #483d8b */
   readonly darkSlateBlue: Scalar;
-  /** #2F4F4F */
+  /** 深石板灰 #2f4f4f */
   readonly darkSlateGray: Scalar;
-  /** #00CED1 */
+  /** 深绿松石色 #00ced1 */
   readonly darkTurquoise: Scalar;
-  /** #9400D3 */
+  /** 深紫罗兰色 #9400d3 */
   readonly darkViolet: Scalar;
-  /** #FF1493 */
+  /** 深粉红色 #ff1493 */
   readonly deepPink: Scalar;
-  /** #00BFFF */
+  /** 深天蓝色 #00bfff */
   readonly deepSkyBlue: Scalar;
-  /** #696969 */
+  /** 暗灰色 #696969 */
   readonly dimGray: Scalar;
-  /** #1E90FF */
+  /** 道奇蓝 #1e90ff */
   readonly dodgerBlue: Scalar;
-  /** #B22222 */
+  /** 耐火砖红 #b22222 */
   readonly firebrick: Scalar;
-  /** #FFFAF0 */
+  /** 花卉白 #fffaf0 */
   readonly floralWhite: Scalar;
-  /** #228B22 */
+  /** 森林绿 #228b22 */
   readonly forestGreen: Scalar;
-  /** #FF00FF */
+  /** 品红色 #ff00ff */
   readonly fuchsia: Scalar;
-  /** #DCDCDC */
+  /** 淡灰色 #dcdcdc */
   readonly gainsboro: Scalar;
-  /** #F8F8FF */
+  /** 幽灵白 #f8f8ff */
   readonly ghostWhite: Scalar;
-  /** #FFD700 */
+  /** 金色 #ffd700 */
   readonly gold: Scalar;
-  /** #DAA520 */
+  /** 秋麒麟黄 #daa520 */
   readonly goldenrod: Scalar;
-  /** #808080 */
+  /** 灰色 #808080 */
   readonly gray: Scalar;
-  /** #008000 */
+  /** 绿色 #008000 */
   readonly green: Scalar;
-  /** #ADFF2F */
+  /** 绿黄色 #adff2f */
   readonly greenYellow: Scalar;
-  /** #F0FFF0 */
+  /** 蜜瓜绿 #f0fff0 */
   readonly honeydew: Scalar;
-  /** #FF69B4 */
+  /** 亮粉红色 #ff69b4 */
   readonly hotPink: Scalar;
-  /** #CD5C5C */
+  /** 印度红 #cd5c5c */
   readonly indianRed: Scalar;
-  /** #4B0082 */
+  /** 靛青色 #4b0082 */
   readonly indigo: Scalar;
-  /** #FFFFF0 */
+  /** 象牙白 #fffff0 */
   readonly ivory: Scalar;
-  /** #F0E68C */
+  /** 卡其色 #f0e68c */
   readonly khaki: Scalar;
-  /** #E6E6FA */
+  /** 薰衣草紫 #e6e6fa */
   readonly lavender: Scalar;
-  /** #FFF0F5 */
+  /** 薰衣草红 #fff0f5 */
   readonly lavenderBlush: Scalar;
-  /** #7CFC00 */
+  /** 草坪绿 #7cfc00 */
   readonly lawnGreen: Scalar;
-  /** #FFFACD */
+  /** 柠檬绸色 #fffacd */
   readonly lemonChiffon: Scalar;
-  /** #ADD8E6 */
+  /** 浅蓝色 #add8e6 */
   readonly lightBlue: Scalar;
-  /** #F08080 */
+  /** 浅珊瑚红 #f08080 */
   readonly lightCoral: Scalar;
-  /** #E0FFFF */
+  /** 浅青色 #e0ffff */
   readonly lightCyan: Scalar;
-  /** #FAFAD2 */
+  /** 浅秋麒麟黄 #fafad2 */
   readonly lightGoldenrodYellow: Scalar;
-  /** #D3D3D3 */
+  /** 浅灰色 #d3d3d3 */
   readonly lightGray: Scalar;
-  /** #90EE90 */
+  /** 浅绿色 #90ee90 */
   readonly lightGreen: Scalar;
-  /** #FFB6C1 */
+  /** 浅粉红色 #ffb6c1 */
   readonly lightPink: Scalar;
-  /** #FFA07A */
+  /** 浅鲑鱼红 #ffa07a */
   readonly lightSalmon: Scalar;
-  /** #20B2AA */
+  /** 浅海藻绿 #20b2aa */
   readonly lightSeaGreen: Scalar;
-  /** #87CEFA */
+  /** 浅天蓝色 #87cefa */
   readonly lightSkyBlue: Scalar;
-  /** #778899 */
+  /** 浅石板灰 #778899 */
   readonly lightSlateGray: Scalar;
-  /** #B0C4DE */
+  /** 浅钢蓝色 #b0c4de */
   readonly lightSteelBlue: Scalar;
-  /** #FFFFE0 */
+  /** 浅黄色 #ffffe0 */
   readonly lightYellow: Scalar;
-  /** #00FF00 */
+  /** 鲜绿色 #00ff00 */
   readonly lime: Scalar;
-  /** #32CD32 */
+  /** 酸橙绿 #32cd32 */
   readonly limeGreen: Scalar;
-  /** #FAF0E6 */
+  /** 亚麻色 #faf0e6 */
   readonly linen: Scalar;
-  /** #FF00FF */
+  /** 洋红色 #ff00ff */
   readonly magenta: Scalar;
-  /** #800000 */
+  /** 栗色 #800000 */
   readonly maroon: Scalar;
-  /** #66CDAA */
+  /** 中碧绿色 #66cdaa */
   readonly mediumAquamarine: Scalar;
-  /** #0000CD */
+  /** 中蓝色 #0000cd */
   readonly mediumBlue: Scalar;
-  /** #BA55D3 */
+  /** 中兰花紫 #ba55d3 */
   readonly mediumOrchid: Scalar;
-  /** #9370DB */
+  /** 中紫色 #9370db */
   readonly mediumPurple: Scalar;
-  /** #3CB371 */
+  /** 中海藻绿 #3cb371 */
   readonly mediumSeaGreen: Scalar;
-  /** #7B68EE */
+  /** 中石板蓝 #7b68ee */
   readonly mediumSlateBlue: Scalar;
-  /** #00FA9A */
+  /** 中春绿色 #00fa9a */
   readonly mediumSpringGreen: Scalar;
-  /** #48D1CC */
+  /** 中绿松石色 #48d1cc */
   readonly mediumTurquoise: Scalar;
-  /** #C71585 */
+  /** 中紫罗兰红 #c71585 */
   readonly mediumVioletRed: Scalar;
-  /** #191970 */
+  /** 午夜蓝 #191970 */
   readonly midnightBlue: Scalar;
-  /** #F5FFFA */
+  /** 薄荷奶油色 #f5fffa */
   readonly mintCream: Scalar;
-  /** #FFE4E1 */
+  /** 浅玫瑰红 #ffe4e1 */
   readonly mistyRose: Scalar;
-  /** #FFE4B5 */
+  /** 鹿皮鞋色 #ffe4b5 */
   readonly moccasin: Scalar;
-  /** #FFDEAD */
+  /** 纳瓦霍白 #ffdead */
   readonly navajoWhite: Scalar;
-  /** #000080 */
+  /** 海军蓝 #000080 */
   readonly navy: Scalar;
-  /** #FDF5E6 */
+  /** 旧蕾丝色 #fdf5e6 */
   readonly oldLace: Scalar;
-  /** #808000 */
+  /** 橄榄色 #808000 */
   readonly olive: Scalar;
-  /** #6B8E23 */
+  /** 橄榄褐 #6b8e23 */
   readonly oliveDrab: Scalar;
-  /** #FFA500 */
+  /** 橙色 #ffa500 */
   readonly orange: Scalar;
-  /** #FF4500 */
+  /** 橙红色 #ff4500 */
   readonly orangeRed: Scalar;
-  /** #DA70D6 */
+  /** 兰花紫 #da70d6 */
   readonly orchid: Scalar;
-  /** #EEE8AA */
+  /** 苍秋麒麟黄 #eee8aa */
   readonly paleGoldenrod: Scalar;
-  /** #98FB98 */
+  /** 苍绿色 #98fb98 */
   readonly paleGreen: Scalar;
-  /** #AFEEEE */
+  /** 苍绿松石色 #afeeee */
   readonly paleTurquoise: Scalar;
-  /** #DB7093 */
+  /** 苍紫罗兰红 #db7093 */
   readonly paleVioletRed: Scalar;
-  /** #FFEFD5 */
+  /** 番木瓜色 #ffefd5 */
   readonly papayaWhip: Scalar;
-  /** #FFDAB9 */
+  /** 桃色 #ffdab9 */
   readonly peachPuff: Scalar;
-  /** #CD853F */
+  /** 秘鲁褐 #cd853f */
   readonly peru: Scalar;
-  /** #FFC0CB */
+  /** 粉红色 #ffc0cb */
   readonly pink: Scalar;
-  /** #DDA0DD */
+  /** 梅红色 #dda0dd */
   readonly plum: Scalar;
-  /** #B0E0E6 */
+  /** 粉蓝色 #b0e0e6 */
   readonly powderBlue: Scalar;
-  /** #800080 */
+  /** 紫色 #800080 */
   readonly purple: Scalar;
-  /** #FF0000 */
+  /** 红色 #ff0000 */
   readonly red: Scalar;
-  /** #BC8F8F */
+  /** 玫瑰褐 #bc8f8f */
   readonly rosyBrown: Scalar;
-  /** #4169E1 */
+  /** 宝蓝色 #4169e1 */
   readonly royalBlue: Scalar;
-  /** #8B4513 */
+  /** 鞍褐色 #8b4513 */
   readonly saddleBrown: Scalar;
-  /** #FA8072 */
+  /** 鲑鱼红 #fa8072 */
   readonly salmon: Scalar;
-  /** #F4A460 */
+  /** 沙褐色 #f4a460 */
   readonly sandyBrown: Scalar;
-  /** #2E8B57 */
+  /** 海藻绿 #2e8b57 */
   readonly seaGreen: Scalar;
-  /** #FFF5EE */
+  /** 海贝色 #fff5ee */
   readonly seaShell: Scalar;
-  /** #A0522D */
+  /** 赭色 #a0522d */
   readonly sienna: Scalar;
-  /** #C0C0C0 */
+  /** 银色 #c0c0c0 */
   readonly silver: Scalar;
-  /** #87CEEB */
+  /** 天蓝色 #87ceeb */
   readonly skyBlue: Scalar;
-  /** #6A5ACD */
+  /** 石板蓝 #6a5acd */
   readonly slateBlue: Scalar;
-  /** #708090 */
+  /** 石板灰 #708090 */
   readonly slateGray: Scalar;
-  /** #FFFAFA */
+  /** 雪白色 #fffafa */
   readonly snow: Scalar;
-  /** #00FF7F */
+  /** 春绿色 #00ff7f */
   readonly springGreen: Scalar;
-  /** #4682B4 */
+  /** 钢蓝色 #4682b4 */
   readonly steelBlue: Scalar;
-  /** #D2B48C */
+  /** 棕褐色 #d2b48c */
   readonly tan: Scalar;
-  /** #008080 */
+  /** 水鸭青 #008080 */
   readonly teal: Scalar;
-  /** #D8BFD8 */
+  /** 蓟紫色 #d8bfd8 */
   readonly thistle: Scalar;
-  /** #FF6347 */
+  /** 番茄红 #ff6347 */
   readonly tomato: Scalar;
-  /** #40E0D0 */
+  /** 绿松石色 #40e0d0 */
   readonly turquoise: Scalar;
-  /** #EE82EE */
+  /** 紫罗兰色 #ee82ee */
   readonly violet: Scalar;
-  /** #F5DEB3 */
+  /** 小麦色 #f5deb3 */
   readonly wheat: Scalar;
-  /** #FFFFFF */
+  /** 白色 #ffffff */
   readonly white: Scalar;
-  /** #F5F5F5 */
+  /** 烟白色 #f5f5f5 */
   readonly whiteSmoke: Scalar;
-  /** #FFFF00 */
+  /** 黄色 #ffff00 */
   readonly yellow: Scalar;
-  /** #9ACD32 */
+  /** 黄绿色 #9acd32 */
   readonly yellowGreen: Scalar;
   /**
    * @param r Parameter `r`
