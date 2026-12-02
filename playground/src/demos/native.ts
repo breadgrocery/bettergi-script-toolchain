@@ -1,4 +1,4 @@
-﻿const printLogs = () => {
+const printLogs = () => {
   /** 如果脚本设置中禁用了打印欢迎语，则跳过 */
   if (!settings.welcome) return;
 
@@ -15,28 +15,18 @@ const findText = () => {
   /** 识别指定区域的文字（坐标宽高必须以1920x1080为基准） */
   const tro1 = RecognitionObject.ocr(192, 108, 1536, 864);
   const list1 = region.findMulti(tro1);
-  for (let i = 0; i < list1.count; i++) {
-    if (list1[i].isExist()) {
-      log.info(
-        "指定区域识别到文字：{text}，位置：({x}, {y})",
-        list1[i].text,
-        list1[i].x,
-        list1[i].y
-      );
+  for (const item of list1) {
+    if (item.isExist()) {
+      log.info("指定区域识别到文字：{text}，位置：({x}, {y})", item.text, item.x, item.y);
     }
   }
 
   /** 识别整个搜索区域的文字 */
   const tro2 = RecognitionObject.ocrThis;
   const list2 = region.findMulti(tro2);
-  for (let i = 0; i < list2.count; i++) {
-    if (list2[i].isExist()) {
-      log.info(
-        "整个屏幕识别到文字：{text}，位置：({x}, {y})",
-        list2[i].text,
-        list2[i].x,
-        list2[i].y
-      );
+  for (const item of list2) {
+    if (item.isExist()) {
+      log.info("整个屏幕识别到文字：{text}，位置：({x}, {y})", item.text, item.x, item.y);
     }
   }
 };

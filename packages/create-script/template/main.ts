@@ -1,4 +1,4 @@
-﻿import { libDemo } from "./src/demos/lib";
+import { libDemo } from "./src/demos/lib";
 import { nativeDemo } from "./src/demos/native";
 
 (async function () {

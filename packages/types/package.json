@@ -1,6 +1,6 @@
 {
   "name": "@bettergi/types",
-  "version": "0.1.22",
+  "version": "0.2.0",
   "description": "BetterGI TypeScript 类型定义",
   "type": "module",
   "author": "Bread Grocery<https://github.com/breadgrocery>",
@@ -20,16 +20,15 @@
       "types": "./index.d.ts"
     },
     "./htmlMask/host": {
-      "types": "./bindings/htmlMask.d.ts"
+      "types": "./src/html-mask/host.d.ts"
     },
     "./htmlMask/webview": {
-      "types": "./bindings/htmlMask.webview.d.ts"
+      "types": "./src/html-mask/webview.d.ts"
     }
   },
   "files": [
     "index.d.ts",
-    "bindings",
-    "types"
+    "src"
   ],
   "keywords": [
     "bettergi",

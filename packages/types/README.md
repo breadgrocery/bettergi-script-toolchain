@@ -22,7 +22,7 @@ pnpm install --save-dev @bettergi/types
 {
   "compilerOptions": {
     // xxx...
-    "lib": ["ES2022"],
+    "lib": ["ES2024"],
     "types": ["@bettergi/types"]
     // xxx...
   }
