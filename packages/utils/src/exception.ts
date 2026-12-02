@@ -9,7 +9,7 @@ export const getErrorMessage = (err: any): string => {
 };
 
 /**
- * 判断是否为主机异常
+ * 判断是否为宿主异常
  * @param err 异常对象
  */
 export const isHostException = (err: any) => {

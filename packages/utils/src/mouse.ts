@@ -19,14 +19,14 @@ export const mouseMoveAlongWaypoints = async (
   const { shouldDrag = false, delay = 50, timeout = 0 } = options || {};
   try {
     const startTime = Date.now();
-    for (let i = 0; i < waypoints.length; i++) {
+    for (const [i, waypoint] of waypoints.entries()) {
       // 开始拖拽
       if (i === 0 && shouldDrag) leftButtonDown();
 
-      moveMouseTo(Math.trunc(waypoints[i].x), Math.trunc(waypoints[i].y));
+      moveMouseTo(Math.trunc(waypoint.x), Math.trunc(waypoint.y));
 
       // 等待指定延迟
-      const duration = Math.trunc(waypoints[i].delay || delay);
+      const duration = Math.trunc(waypoint.delay || delay);
       if (duration > 0) await sleep(duration);
 
       // 超时检查

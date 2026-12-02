@@ -250,7 +250,7 @@ const message = getErrorMessage(err);
 // 判断是否为任务取消异常
 const isTaskCanceled = isTaskCanceledException(err);
 
-// 重复执行某个可能失败的异步操作，但是发生主机异常（如任务取消）时停止
+// 重复执行某个可能失败的异步操作，但是发生宿主异常（如任务取消）时停止
 for (let i = 0; i < 1000; i++) {
   try {
     await sleep(i);

@@ -141,8 +141,8 @@ const findFirstRegion = (
   predicate: (candidate: Region) => boolean
 ) => {
   const candidates = ir.findMulti(ro);
-  for (let i = 0; i < candidates.count; i++) {
-    if (predicate(candidates[i])) return candidates[i];
+  for (const candidate of candidates) {
+    if (predicate(candidate)) return candidate;
   }
   return undefined;
 };
