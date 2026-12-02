@@ -1,10 +1,13 @@
+import type { ClrKeyValuePair } from "./Microsoft/ClearScript";
+
 /**
- * 运行时 `settings` 动态配置面类型，未注册自定义类型时退回 `Record<string, unknown>`
+ * 运行时 `settings` 动态配置面类型，未注册自定义类型时退回 `Record<string, unknown>`，并支持按 `.NET ExpandoObject` 迭代键值对
  * @since 0.43.1
  */
-export type ScriptSettings = ScriptSettingsRegistry extends { settings: infer T }
+export type ScriptSettings = (ScriptSettingsRegistry extends { settings: infer T }
   ? T & Record<string, unknown>
-  : Record<string, unknown>;
+  : Record<string, unknown>) &
+  Iterable<ClrKeyValuePair<string, unknown>>;
 
 declare global {
   /**

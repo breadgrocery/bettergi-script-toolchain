@@ -1,4 +1,9 @@
-import type { ClrAction, ClrEnumerable, ClrFunc } from "../../../Microsoft/ClearScript";
+import type {
+  ClrAction,
+  ClrEnumerable,
+  ClrFunc,
+  ScriptCallback
+} from "../../../Microsoft/ClearScript";
 import type { Rect } from "../../../OpenCvSharp/Geometry";
 import type { KeyCode } from "../../../domains/input";
 import type { BvFlowAction } from "./BvFlowAction";
@@ -9,7 +14,7 @@ import type { BvPage } from "./BvPage";
  * `BvFlow.do` / `BvFlowAction.do` 接受的脚本回调
  * @since 0.63.0
  */
-export type BvFlowCallback = () => void | Promise<void>;
+export type BvFlowCallback = ScriptCallback;
 
 /**
  * BgiVision 链式流程，按顺序执行等待、输入与脚本动作

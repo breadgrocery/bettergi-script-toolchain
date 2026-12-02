@@ -165,3 +165,7 @@ export interface ClrEvent<Fn extends (...args: any[]) => any = (...args: any[]) 
    */
   connect(handler: Fn): ClrEventConnection;
 }
+
+/** 接受同步或异步 JS 回调的通用类型（函数级联合，默认 `Ret = void` 时保留 `void` 返回值宽容性） */
+export type ScriptCallback<Args extends readonly unknown[] = [], Ret = void> =
+  ((...args: Args) => Ret) | ((...args: Args) => Promise<Ret>);

@@ -1,4 +1,10 @@
-import type { ClrAction, ClrFunc, ClrHostType, ClrList } from "../../../Microsoft/ClearScript";
+import type {
+  ClrAction,
+  ClrFunc,
+  ClrHostType,
+  ClrList,
+  ScriptCallback
+} from "../../../Microsoft/ClearScript";
 import type { Rect } from "../../../OpenCvSharp/Geometry";
 import type { CancellationToken } from "../../../System/Threading/CancellationToken";
 import type { Region } from "../../GameTask/Model/Area/Region";
@@ -8,7 +14,7 @@ import type { RecognitionObject } from "../Recognition/RecognitionObject";
  * `BvLocator.withRetryAction` 接受的脚本回调
  * @since 0.61.0
  */
-export type BvLocatorRetryAction = (regions: ClrList<Region>) => void | Promise<void>;
+export type BvLocatorRetryAction = ScriptCallback<[regions: ClrList<Region>]>;
 
 /**
  * BgiVision 定位器，按识别配置查找并操作目标

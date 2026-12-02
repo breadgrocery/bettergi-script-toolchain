@@ -1,5 +1,5 @@
 export type MaybePromise<T> = T | Promise<T>;
-export type Action<T = void> = (obj: T) => MaybePromise<void>;
+export type Action<T = void> = ((obj: T) => void) | ((obj: T) => Promise<void>);
 export type RegionProvider = () => MaybePromise<Region | null | undefined>;
 
 /** 重试选项 */
