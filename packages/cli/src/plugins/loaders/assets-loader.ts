@@ -1,5 +1,5 @@
-import { id, include } from "@rolldown/pluginutils";
 import { type RolldownPlugin } from "rolldown";
+import { id, include } from "rolldown/filter";
 import { type ConfigManager } from "../../config/index.js";
 import { sanitizeVariableName } from "../../utils/string.js";
 import {

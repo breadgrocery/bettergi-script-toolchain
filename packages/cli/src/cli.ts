@@ -28,12 +28,9 @@ import PostBuildProcessor from "./plugins/post-build-processor.js";
       PostBuildProcessor(manager) // 构建后处理
     ],
     treeshake: config.treeshake,
-    watch: {
-      buildDelay: 500 // 防抖
-    },
     checks: {
       couldNotCleanDirectory: false,
-      pluginTimings: false
+      bundlerTimings: false
     },
     tsconfig: true,
     /******************************** 输出选项 ********************************/
@@ -49,7 +46,7 @@ import PostBuildProcessor from "./plugins/post-build-processor.js";
           .replace(/["#$%&*,:;<=>?\[\]^`{|}]/g, "_");
       },
       minify: config.minify,
-      codeSplitting: config.codeSplitting ? config.manualCodeSplitting : undefined,
+      codeSplitting: config.codeSplitting ? config.manualCodeSplitting : false,
       comments: {
         legal: !config.minify,
         annotation: false,
@@ -65,13 +62,29 @@ import PostBuildProcessor from "./plugins/post-build-processor.js";
 
   // 根据命令行参数决定是否启用监听模式
   if (process.argv.includes("--watch")) {
-    const watcher = watch(buildOptions);
-    watcher.on("event", event => {
-      if (event.code === "START") {
-        console.info("👀 Watching for changes...");
+    const watcher = watch({
+      ...buildOptions,
+      watch: {
+        buildDelay: 500 // 防抖
       }
     });
-    await watcher.close();
+    watcher.on("event", async event => {
+      if (event.code === "START") {
+        console.info("👀 Watching for changes...");
+      } else if (event.code === "BUNDLE_END") {
+        await event.result.close();
+      } else if (event.code === "ERROR") {
+        console.error(event.error);
+        await event.result.close();
+      }
+    });
+
+    const shutdown = async () => {
+      await watcher.close();
+      process.exit(0);
+    };
+    process.once("SIGINT", shutdown);
+    process.once("SIGTERM", shutdown);
   } else {
     await build(buildOptions);
     console.info("✅ Build completed.");

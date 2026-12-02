@@ -1,6 +1,6 @@
-import { id, include } from "@rolldown/pluginutils";
 import fs from "fs-extra";
 import { type RolldownPlugin } from "rolldown";
+import { id, include } from "rolldown/filter";
 import { hashFile, sanitizeVariableName } from "../../utils/string.js";
 import {
   emitDefaultConst,

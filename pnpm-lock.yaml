@@ -187,9 +187,6 @@ importers:
       '@bettergi/types':
         specifier: workspace:^
         version: link:../types
-      '@rolldown/pluginutils':
-        specifier: ^1.1.1
-        version: 1.1.1
       c12:
         specifier: 3.x
         version: 3.3.4
@@ -209,7 +206,7 @@ importers:
         specifier: ^4.0.3
         version: 4.0.3
       rolldown:
-        specifier: ^1.4.0
+        specifier: ~1.4.0
         version: 1.4.0
       tiny-glob:
         specifier: ^0.2.9

@@ -1,6 +1,6 @@
 {
   "name": "@bettergi/cli",
-  "version": "0.2.22",
+  "version": "0.2.23",
   "description": "构建 BetterGI 脚本的脚手架",
   "type": "module",
   "author": "Bread Grocery<https://github.com/breadgrocery>",
@@ -43,14 +43,13 @@
   },
   "dependencies": {
     "@bettergi/types": "workspace:^",
-    "@rolldown/pluginutils": "^1.1.1",
     "c12": "3.x",
     "fs-extra": "^11.4.1",
     "oxfmt": "^0.81.0",
     "pinyin-pro": "^3.29.5",
     "registry-js": "^1.16.1",
     "resolve-package-path": "^4.0.3",
-    "rolldown": "^1.4.0",
+    "rolldown": "~1.4.0",
     "tiny-glob": "^0.2.9"
   },
   "devDependencies": {
