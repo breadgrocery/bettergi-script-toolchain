@@ -55,6 +55,7 @@ const cancel = () => prompts.cancel("操作已取消");
 
   // 获取脚本标签
   const keywords = await keywordsInput();
+  if (prompts.isCancel(keywords)) return cancel();
 
   // 获取脚本作者和链接
   const author = await authorInput();
