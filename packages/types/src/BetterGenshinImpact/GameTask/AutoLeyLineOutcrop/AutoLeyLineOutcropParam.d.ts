@@ -1,10 +1,7 @@
 import type { ClrHostType } from "../../../Microsoft/ClearScript";
+import type { CombatStrategyName, PartySlotIndex } from "../../../domains/combat";
 import type { CountryName } from "../../../domains/genshin";
-import type {
-  CombatStrategyName,
-  LeyLineOutcropType,
-  PartySlotIndex
-} from "../../../domains/tasks";
+import type { LeyLineOutcropType } from "../../../domains/tasks";
 import type { AutoFightConfig } from "../AutoFight/AutoFightConfig";
 import type { BaseTaskParam } from "../Model/BaseTaskParam";
 

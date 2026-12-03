@@ -225,7 +225,7 @@ export type Key =
   | "PA1"
   | "OEM_CLEAR";
 
-// 来源：上游 User32Helper.ToVk
+// 来源：上游 Helpers/User32Helper.cs 的 ToVk
 /**
  * 虚拟键编码字符串，大小写不敏感且可选 `VK_` 前缀
  * @since 0.43.1
@@ -233,7 +233,7 @@ export type Key =
 export type KeyCode =
   Uppercase<Key> | Lowercase<Key> | Uppercase<`VK_${Key}`> | Lowercase<`VK_${Key}`> | (string & {});
 
-// 来源：上游 KeyMouseHook（System.Windows.Forms.MouseButtons.ToString()）
+// 来源：上游 Core/Script/Dependence/KeyMouseHook.cs（System.Windows.Forms.MouseButtons.ToString()）
 /**
  * 键鼠钩子回报的鼠标按键名（PascalCase，与 `MouseButtonName` 不同）
  * @since 0.55.0
@@ -247,7 +247,7 @@ export type MouseButton =
   | "XButton2" // 侧键 2
   | (string & {});
 
-// 来源：上游 Avatar.Walk
+// 来源：上游 GameTask/AutoFight/Model/Avatar.cs 的 Walk
 /**
  * 角色行走方向键
  * @since 0.50.0
@@ -259,7 +259,7 @@ export type WalkKey =
   | "d" // 右
   | (string & {});
 
-// 来源：上游 Avatar.MouseDown / MouseUp / Click
+// 来源：上游 GameTask/AutoFight/Model/Avatar.cs 的 MouseDown / MouseUp / Click
 /**
  * 角色模拟用鼠标按键名（小写，与 `MouseButton` 的 PascalCase 不同）
  * @since 0.50.0

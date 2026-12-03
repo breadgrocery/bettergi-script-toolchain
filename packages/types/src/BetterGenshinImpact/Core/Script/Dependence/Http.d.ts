@@ -1,6 +1,6 @@
 import type { ClrDictionary } from "../../../../Microsoft/ClearScript/collections";
 import type { ClrObject } from "../../../../Microsoft/ClearScript/primitives";
-import type { HttpMethod } from "../../../../domains/network";
+import type { HttpMethod } from "../../../../domains/io";
 
 /**
  * HTTP 响应结果（C# 类名为 `Http.HttpReponse`）

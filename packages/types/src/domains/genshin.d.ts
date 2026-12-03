@@ -136,216 +136,12 @@ export type AvatarName =
   | "安娜丝塔夏"
   | (string & {});
 
-// 来源：上游 GameTask/AutoFight/Assets/combat_avatar.json 的 nameEn 字段（与 AvatarName 顺序对应）
+// 来源：上游 Assets/Model/AvatarGridIcon/avatar.csv 的 element_type
 /**
- * 战斗角色英文名（配置标准名，非 YOLO 侧面头像分类名）
- * @since 0.50.0
+ * 角色元素类型
+ * @since 0.63.0
  */
-export type CombatAvatarNameEn =
-  | "Unknown"
-  | "Ayaka"
-  | "Qin"
-  | "Traveler"
-  | "PlayerGirl"
-  | "PlayerBoy"
-  | "Lisa"
-  | "Barbara"
-  | "Kaeya"
-  | "Diluc"
-  | "Razor"
-  | "Ambor"
-  | "Venti"
-  | "Xiangling"
-  | "Beidou"
-  | "Xingqiu"
-  | "Xiao"
-  | "Ningguang"
-  | "Klee"
-  | "Zhongli"
-  | "Fischl"
-  | "Bennett"
-  | "Tartaglia"
-  | "Noel"
-  | "Qiqi"
-  | "Chongyun"
-  | "Ganyu"
-  | "Albedo"
-  | "Diona"
-  | "Mona"
-  | "Keqing"
-  | "Sucrose"
-  | "Xinyan"
-  | "Rosaria"
-  | "Hutao"
-  | "Kazuha"
-  | "Feiyan"
-  | "Yoimiya"
-  | "Tohma"
-  | "Eula"
-  | "Shougun"
-  | "Sayu"
-  | "Kokomi"
-  | "Gorou"
-  | "Sara"
-  | "Itto"
-  | "Yae"
-  | "Heizo"
-  | "Yelan"
-  | "Momoka"
-  | "Aloy"
-  | "Shenhe"
-  | "Yunjin"
-  | "Shinobu"
-  | "Ayato"
-  | "Collei"
-  | "Dori"
-  | "Tighnari"
-  | "Nilou"
-  | "Cyno"
-  | "Candace"
-  | "Nahida"
-  | "Layla"
-  | "Wanderer"
-  | "Faruzan"
-  | "Yaoyao"
-  | "Alhatham"
-  | "Dehya"
-  | "Mika"
-  | "Kaveh"
-  | "Baizhuer"
-  | "Linette"
-  | "Liney"
-  | "Freminet"
-  | "Wriothesley"
-  | "Neuvillette"
-  | "Charlotte"
-  | "Furina"
-  | "Chevreuse"
-  | "Navia"
-  | "Gaming"
-  | "Liuyun"
-  | "Chiori"
-  | "Sigewinne"
-  | "Arlecchino"
-  | "Sethos"
-  | "Clorinde"
-  | "Emilie"
-  | "Kachina"
-  | "Kinich"
-  | "Mualani"
-  | "Xilonen"
-  | "Chasca"
-  | "Olorun"
-  | "Mavuika"
-  | "Citlali"
-  | "Lanyan"
-  | "Mizuki"
-  | "Iansan"
-  | "Varesa"
-  | "Escoffier"
-  | "Ifa"
-  | "SkirkNew"
-  | "Dahlia"
-  | "Ineffa"
-  | "MannequinBoy"
-  | "MannequinGirl"
-  | "Lauma"
-  | "Flins"
-  | "Aino"
-  | "Nefer"
-  | "Durin"
-  | "Jahoda"
-  | "Columbina"
-  | "Zibai"
-  | "Illuga"
-  | "Varka"
-  | "Linnea"
-  | "Lohen"
-  | "Nicole"
-  | "Prune"
-  | "Marionette"
-  | "Alyosha"
-  | "Odette"
-  | "Vodyanitsa"
-  | "Vesna"
-  | "Valeriy"
-  | "Mitya"
-  | "Danica"
-  | "Anastasya"
-  | (string & {});
-
-// 来源：上游 GameTask/AutoFight/Assets/combat_avatar.json 的 weapon 字段
-/**
- * 战斗角色武器类型编码
- * @since 0.50.0
- */
-export type CombatAvatarWeaponCode =
-  | "0" // 未知 / 占位
-  | "1" // 单手剑
-  | "10" // 法器
-  | "11" // 双手剑
-  | "12" // 弓
-  | "13" // 长柄武器
-  | (string & {});
-
-// 来源：上游 GameTask/AutoFight/Script/Method.cs 静态实例的 Alias
-/**
- * 战斗策略脚本动作方法名或别名
- * @since 0.50.0
- */
-export type CombatMethodCode =
-  // Skill
-  | "skill"
-  | "e"
-  // Burst
-  | "burst"
-  | "q"
-  // Attack
-  | "attack"
-  | "普攻"
-  | "普通攻击"
-  // Charge
-  | "charge"
-  | "重击"
-  // Wait
-  | "wait"
-  | "after"
-  | "等待"
-  // Ready
-  | "ready"
-  | "完成"
-  // Check
-  | "check"
-  | "检测"
-  // Walk / 方向
-  | "walk"
-  | "行走"
-  | "w"
-  | "a"
-  | "s"
-  | "d"
-  // Aim（已注册静态成员；GetEnumByCode 的 Values 当前未 yield）
-  | "aim"
-  | "r"
-  | "瞄准"
-  // Dash / Jump
-  | "dash"
-  | "冲刺"
-  | "jump"
-  | "j"
-  | "跳跃"
-  // 宏
-  | "mousedown"
-  | "mouseup"
-  | "click"
-  | "moveby"
-  | "keydown"
-  | "keyup"
-  | "keypress"
-  | "scroll"
-  | "verticalscroll"
-  | "round"
-  | (string & {});
+export type CharacterElementType = "火" | "水" | "雷" | "冰" | "风" | "岩" | "草" | (string & {});
 
 // 来源：上游 GameTask/Common/Map/Maps/Base/MapTypes.cs
 /**
@@ -362,7 +158,7 @@ export type MapName =
   | "MoonCanon" // 霜月
   | (string & {});
 
-// 来源：上游地图与讨伐地区名单
+// 来源：上游 GameTask/Common/Map/Maps/Base/MapTypes.cs 与 GameTask/AutoBoss/AutoBossData.cs
 /**
  * 国家名称
  * @since 0.43.1
@@ -370,7 +166,7 @@ export type MapName =
 export type CountryName =
   "蒙德" | "璃月" | "稻妻" | "须弥" | "枫丹" | "纳塔" | "挪德卡莱" | "至冬" | (string & {});
 
-// 来源：上游 MapTypes 描述名与国家名称
+// 来源：上游 GameTask/Common/Map/Maps/Base/MapTypes.cs 描述名与国家名称
 /**
  * 大地图切换区域中文名
  * @since 0.45.1
@@ -419,144 +215,127 @@ export type CraftMaterialType =
  */
 export type CraftBonusType = "概率返还素材" | "概率额外产出" | (string & {});
 
-// 来源：上游 Assets/Model/AvatarGridIcon/avatar.csv 的 element_type
+// 来源：上游 GameTask/AutoBoss/AutoBossData.cs 的 CountryToBosses 扁平列表（启动时经 IsSupportedBoss 校验）
 /**
- * 角色元素类型
- * @since 0.63.0
+ * 自动首领讨伐支持的 Boss 名称
+ * @since 0.62.0
  */
-export type CharacterElementType = "火" | "水" | "雷" | "冰" | "风" | "岩" | "草" | (string & {});
-
-// 来源：上游 GameTask/AutoPathing/Model/Enum/WaypointType.cs
-/**
- * 路径点类型
- * @since 0.43.1
- */
-export type WaypointPointType =
-  | "path" // 途径点
-  | "target" // 目标点
-  | "teleport" // 传送点
-  | "orientation" // 方位点
+export type BossName =
+  // 蒙德
+  | "急冻树"
+  | "无相之雷"
+  | "守望者·堕天"
+  // 璃月
+  | "爆炎树"
+  | "纯水精灵"
+  | "古岩龙蜥"
+  | "无相之岩"
+  | "遗迹巨蛇"
+  | "隐山猊兽"
+  // 稻妻
+  | "无相之火"
+  | "恒常机关阵列"
+  | "雷音权现"
+  | "魔偶剑鬼"
+  | "无相之水"
+  // 须弥
+  | "掣电树"
+  | "半永恒统辖矩阵"
+  | "翠翎恐蕈"
+  | "风蚀沙虫"
+  | "无相之草"
+  | "深罪浸礼者"
+  | "兆载永劫龙兽"
+  // 枫丹
+  | "歌裴莉娅的葬送"
+  | "科培琉司的劫罚"
+  | "实验性场力发生装置"
+  | "魔像督军"
+  | "千年珍珠骏麟"
+  | "水形幻人"
+  | "铁甲熔火帝皇"
+  // 纳塔
+  | "金焰绒翼龙暴君"
+  | "灵觉隐修的迷者"
+  | "秘源机兵·构型械"
+  | "秘源机兵·统御械"
+  | "熔岩辉龙像"
+  | "深邃摹结株"
+  | "贪食匿叶龙山王"
+  // 挪德卡莱
+  | "蕴光月守宫"
+  | "深黯魇语之主"
+  | "超重型陆巡舰·机动战垒"
+  | "霜夜巡天灵主"
+  | "蕴光月幻蝶"
+  | "重拳出击鸭"
+  // 至冬
+  | "不灭衍生造物"
+  | "嵌合翼骏狮"
+  | "游雪的护刃"
+  | "浪涛锚定者"
+  | "" // 未指定
   | (string & {});
 
-// 来源：上游 GameTask/AutoPathing/Model/Enum/MoveModeEnum.cs
+// 来源：上游 GameTask/AutoTrackPath/Assets/tp.json（BlessDomain/ForgeryDomain/MasteryDomain）及 AutoDomainTask.TrainingGuideOption
 /**
- * 路径点移动模式
- * @since 0.43.1
+ * 可自动刷取的秘境名称
+ * @since 0.52.0
  */
-export type MoveMode =
-  | "walk" // 步行
-  | "run" // 奔跑
-  | "dash" // 持续冲刺
-  | "climb" // 攀爬
-  | "fly" // 飞行
-  | "jump" // 跳跃
-  | "swim" // 游泳
+export type DomainName =
+  | "根据提升指南选择秘境"
+  | "铭记之谷"
+  | "忘却之峡"
+  | "仲夏庭园"
+  | "塞西莉亚苗圃"
+  | "无妄引咎密宫"
+  | "太山府"
+  | "震雷连山密宫"
+  | "孤云凌霄之处"
+  | "华池岩岫"
+  | "芬德尼尔之顶"
+  | "山脊守望"
+  | "菫色之庭"
+  | "椛染之庭"
+  | "砂流之庭"
+  | "沉眠之庭"
+  | "昏识塔"
+  | "缘觉塔"
+  | "有顶塔"
+  | "岩中幽谷"
+  | "赤金的城墟"
+  | "熔铁的孤塞"
+  | "深潮的余响"
+  | "苍白的遗荣"
+  | "罪祸的终末"
+  | "临瀑之城"
+  | "褪色的剧场"
+  | "蕴火的幽墟"
+  | "深古瞭望所"
+  | "虹灵的净土"
+  | "荒废砌造坞"
+  | "无光的深都"
+  | "霜凝的机枢"
+  | "失落的月庭"
+  | "月童的库藏"
+  | "山风的荆冕"
+  | "荒坠的圣迹"
+  | "逆悬的冰河"
+  | "妄念的创痕"
+  | "" // 未指定
   | (string & {});
 
-// 来源：上游 Core/Config/PathingPartyConfig.cs 的 TravelModeList（空串运行时回退为 精准靠近）
+// 来源：上游 GameTask/AutoDomain/AutoDomainTask.cs 与 AutoDomainParam.cs
 /**
- * 路径追踪赶路模式
- * @since 0.43.1
+ * 秘境树脂名称
+ * @since 0.52.0
  */
-export type TravelMode =
-  | "精准靠近" // 适合采集，节点间减速
-  | "连续赶路" // 适合锄地
-  | (string & {});
+export type ResinName =
+  "浓缩树脂" | "原粹树脂" | "原粹树脂20" | "原粹树脂40" | "须臾树脂" | "脆弱树脂" | (string & {});
 
-// 来源：上游 PathingPartyConfig.AvatarIndexList
+// 来源：上游 GameTask/AutoDomain/AutoDomainParam.cs
 /**
- * 路径追踪队伍角色槽位序号（字符串）
- * @since 0.43.1
+ * 分解圣遗物最大星级（字符串，`"1"`–`"4"`）
+ * @since 0.52.0
  */
-export type MainAvatarIndex = "" | "1" | "2" | "3" | "4" | (string & {});
-
-// 来源：上游 Core/Config/PathingPartyConfig.cs 的 HurryOnAvatarList
-/**
- * 路径追踪自动赶路角色
- * @since 0.43.1
- */
-export type HurryOnAvatar =
-  | "" // 未指定 / 关闭列表首项
-  | "自动" // 按名单与主C自动挑选
-  | "玛薇卡"
-  | "瓦雷莎"
-  | "闲云"
-  | "桑多涅"
-  | "恰斯卡"
-  | "流浪者"
-  | "伊法"
-  | "希诺宁"
-  | "法尔伽"
-  | "夜兰"
-  | (string & {});
-
-// 来源：上游 GameTask/AutoPathing/Model/Enum/ActionEnum.cs
-/**
- * 路径点到达动作
- * @since 0.43.1
- */
-export type WaypointAction =
-  | "stop_flying" // 下落攻击
-  | "force_tp" // 当前点传送
-  | "nahida_collect" // 纳西妲长按 E 收集
-  | "pick_around" // 周围拾取
-  | "fight" // 战斗
-  | "up_down_grab_leaf" // 四叶印
-  | "hydro_collect" // 水元素力采集
-  | "electro_collect" // 雷元素力采集
-  | "anemo_collect" // 风元素力采集
-  | "pyro_collect" // 火元素力采集
-  | "combat_script" // 战斗策略脚本
-  | "mining" // 挖矿
-  | "linnea_mining" // 莉奈娅挖矿
-  | "log_output" // 输出日志
-  | "fishing" // 钓鱼
-  | "exit_and_relogin" // 退出并重新登录
-  | "wonderland_cycle" // 进出千星奇域
-  | "set_time" // 设置时间
-  | "use_gadget" // 使用小道具
-  | "pick_up_collect" // 聚集材料
-  | (string & {});
-
-// 来源：上游 GameTask/AutoPathing/Model/Waypoint.cs 与 PathExecutor.cs
-/**
- * 路径异常识别处理方式
- * @since 0.43.1
- */
-export type MisidentificationHandlingMode =
-  | "previousDetectedPoint" // 使用上一识别点
-  | "mapRecognition" // 大地图识别
-  | "ScheduledArrival" // 定时到达
-  | (string & {});
-
-// 来源：上游 GameTask/AutoPathing/Model/Waypoint.cs 与 PathExecutor.cs
-/**
- * 路径异常识别触发类型
- * @since 0.43.1
- */
-export type MisidentificationTriggerType =
-  | "unrecognized" // 未识别
-  | "pathTooFar" // 路径过远
-  | (string & {});
-
-// 来源：上游 GameTask/AutoPathing/Model/Waypoint.cs 与 AutoFightHandler.cs
-/**
- * 路径点怪物标签
- * @since 0.43.1
- */
-export type MonsterTag =
-  | "normal" // 小怪
-  | "elite" // 精英
-  | "legendary" // 传奇
-  | (string & {});
-
-// 来源：上游 GameTask/AutoPathing/Model/Enum/PathingTaskType.cs
-/**
- * 地图追踪任务类型
- * @since 0.43.1
- */
-export type PathingTaskType =
-  | "collect" // 采集
-  | "mining" // 挖矿
-  | "farming" // 锄地
-  | (string & {});
+export type ArtifactStar = "1" | "2" | "3" | "4" | (string & {});

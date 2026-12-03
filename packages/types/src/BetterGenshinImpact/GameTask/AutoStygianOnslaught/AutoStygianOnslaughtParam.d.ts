@@ -1,5 +1,7 @@
 import type { ClrArray, ClrHostType, ClrList } from "../../../Microsoft/ClearScript";
-import type { CombatStrategyName, ResinName } from "../../../domains/tasks";
+import type { CombatStrategyName } from "../../../domains/combat";
+import type { ResinName } from "../../../domains/genshin";
+import type { StygianBossNum } from "../../../domains/tasks";
 import type { BaseTaskParam } from "../Model/BaseTaskParam";
 
 /**
@@ -16,7 +18,7 @@ export interface AutoStygianOnslaughtConfig {
    * 挑战 Boss 序号（1–3），默认 `1`
    * @since 0.58.0
    */
-  bossNum: number;
+  bossNum: StygianBossNum;
   /**
    * 结束后是否自动分解圣遗物，默认 `false`
    * @since 0.58.0
@@ -68,7 +70,7 @@ export interface AutoStygianOnslaughtParam extends BaseTaskParam {
    * 挑战 Boss 序号（1–3），默认 `1`
    * @since 0.58.0
    */
-  bossNum: number;
+  bossNum: StygianBossNum;
   /**
    * 结束后是否自动分解圣遗物，默认 `false`
    * @since 0.58.0

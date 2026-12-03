@@ -1,5 +1,6 @@
 import type { ClrHostType } from "../../../Microsoft/ClearScript";
-import type { BossName, CombatStrategyName } from "../../../domains/tasks";
+import type { CombatStrategyName } from "../../../domains/combat";
+import type { BossName } from "../../../domains/genshin";
 import type { BaseTaskParam } from "../Model/BaseTaskParam";
 
 /**

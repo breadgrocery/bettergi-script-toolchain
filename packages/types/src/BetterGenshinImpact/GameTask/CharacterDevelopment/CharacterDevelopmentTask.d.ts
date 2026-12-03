@@ -1,6 +1,7 @@
 import type { ClrEnumerable, ClrList } from "../../../Microsoft/ClearScript/collections";
 import type { ClrObject } from "../../../Microsoft/ClearScript/primitives";
 import type { AvatarName, CharacterElementType } from "../../../domains/genshin";
+import type { CharacterDevelopmentCategories } from "../../../domains/tasks";
 
 /**
  * 单个角色的养成信息识别结果；未请求或未识别字段为 `null`
@@ -87,7 +88,7 @@ export interface CharacterDevelopmentTask extends ClrObject {
    */
   getCharacter(
     characterName: AvatarName,
-    categories?: string | null
+    categories?: CharacterDevelopmentCategories | null
   ): Promise<CharacterDevelopmentResult>;
   /**
    * 获取多个角色的养成信息
@@ -97,6 +98,6 @@ export interface CharacterDevelopmentTask extends ClrObject {
    */
   getMultiCharacters(
     characterNames: readonly AvatarName[] | ClrEnumerable<AvatarName>,
-    categories?: string | null
+    categories?: CharacterDevelopmentCategories | null
   ): Promise<ClrList<CharacterDevelopmentResult>>;
 }

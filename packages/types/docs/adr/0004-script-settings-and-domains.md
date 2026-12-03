@@ -43,28 +43,31 @@ BetterGI 脚本运行时存在两类高度依赖开发体验（IDE 自动补全�
 
 - **精确大小写约束**：文档与注释必须显式提醒——运行时 `settings` 是 .NET `ExpandoObject`，**不受** `UseCaseInsensitiveMemberBinding` 的大小写宽容保护，属性名必须与配置定义的大小写完全一致。
 
-### 2. 脚本字符串域集中维护在 `src/domains/`
+### 2. 脚本值域集中维护在 `src/domains/`
 
-所有脚本字符串域统一以纯 ES 模块形式集中定义在 `src/domains/` 下（4 个分组文件 + 1 个汇总入口），共 **42 个导出类型**，并经 `index.d.ts` 的 `export type * from "./src/domains/index"` 对外暴露（**不再**在业务文件里重复生成 ambient namespace re-export）：
+所有脚本侧离散字符串/数字取值域统一以纯 ES 模块形式集中定义在 `src/domains/` 下，按业务高内聚分组，并经 `src/domains/index.d.ts` 与 `index.d.ts` 统一再导出（不在文档中硬编码域数量或重复抄录全量清单，代码内 `// 来源：上游 <路径>` 即为真源）：
 
-| 模块文件                   | 数量 | 导出域类型                                                                                                                                                                                                                                                                                                                                                                                                 |
-| -------------------------- | ---: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/domains/input.d.ts`   |    5 | `Key`、`KeyCode`、`MouseButton`、`WalkKey`、`MouseButtonName`                                                                                                                                                                                                                                                                                                                                              |
-| `src/domains/genshin.d.ts` |   21 | `AvatarName`、`CombatAvatarNameEn`、`CombatAvatarWeaponCode`、`CombatMethodCode`、`MapName`、`CountryName`、`Area`、`MapMatchMethod`、`CraftMaterialType`、`CraftBonusType`、`CharacterElementType`、`WaypointPointType`、`MoveMode`、`TravelMode`、`MainAvatarIndex`、`HurryOnAvatar`、`WaypointAction`、`MisidentificationHandlingMode`、`MisidentificationTriggerType`、`MonsterTag`、`PathingTaskType` |
-| `src/domains/tasks.d.ts`   |   15 | `BossName`、`ResinName`、`ArtifactStar`、`DomainName`、`SundaySelectedValue`、`LeyLineOutcropType`、`OnlyPickEliteDropsMode`、`CombatStrategyName`、`StrategyFileKind`、`PartySlotIndex`、`ClickChatOption`、`PictureInPictureSourceType`、`HangoutCharacter`、`SoloTaskName`、`RealtimeTriggerName`                                                                                                       |
-| `src/domains/network.d.ts` |    1 | `HttpMethod`                                                                                                                                                                                                                                                                                                                                                                                               |
-| `src/domains/index.d.ts`   | 汇总 | 统一 `export *` 再导出以上全部 42 个域类型                                                                                                                                                                                                                                                                                                                                                                 |
+| 模块文件                   | 职责定位                                                                                        |
+| -------------------------- | ----------------------------------------------------------------------------------------------- |
+| `src/domains/genshin.d.ts` | 原神游戏本体名词（角色、元素、地图、地区、首领、秘境、树脂、星级、合成）                        |
+| `src/domains/combat.d.ts`  | 自动战斗与配队（`AutoFight` 策略、角色英文名/武器/方法码、队伍槽位、精英掉落拾取模式）          |
+| `src/domains/pathing.d.ts` | 地图追踪 / 自动寻路（`AutoPathing` 路点、移动/赶路模式、误识别处理、怪物标签、任务类型）        |
+| `src/domains/tasks.d.ts`   | BetterGI 自动任务调度与策略选项（独立/实时任务名、周日/提升指南/危战/地脉/跳过/邀约/钓鱼/养成） |
+| `src/domains/input.d.ts`   | 键鼠按键与方向键                                                                                |
+| `src/domains/io.d.ts`      | 宿主 I/O 与网络（HTTP 方法、图像缩放插值算法）                                                  |
+| `src/domains/index.d.ts`   | 汇总入口，统一 `export *` 再导出全部域类型                                                      |
 
-### 3. 脚本字符串域建模与维护规则
+### 3. 脚本值域建模与维护规则
 
-1. **开放回退形态**：除作为模板字面量基集的 `Key` 外，所有字符串域均采用 `"已知值1" | "已知值2" | (string & {})` 形式，既在 IDE 中保留完整字面量自动补全，又允许传入上游新增或动态构造的字符串。
-2. **严禁替代运行时 `ClrEnum`**：字符串域仅用于上游签名为 `string` 的参数、属性与集合元素；凡上游为真实 CLR 枚举（如 `GridScreenName`、`ItemIconRecognitionMode`、`TemplateMatchModes`、`RecognitionTypes`），必须使用 `ClrEnum<Name>`（见 [ADR 0003](./0003-clearscript-745-interop-model.md)），绝不降级为字符串域。
-3. **成对名单与排序纪律**：
+1. **开放回退形态**：除作为模板字面量基集的 `Key` 外，所有离散字符串/数字域均采用 `"已知值1" | "已知值2" | (string & {})` 或 `0 | 1 | (number & {})` 形式，既在 IDE 中保留完整字面量自动补全，又允许传入上游新增或动态构造的值，避免上游更新而本包尚未发版时阻塞下游脚本编译。
+2. **约定大于配置（代码即真源）**：每个域定义上方统一按固定格式标注 `// 来源：上游 <相对 BetterGenshinImpact/ 的路径>[ 补充说明]`，同步上游时直接通过 `rg "// 来源：上游" packages/types/src/domains` 检索核对，不在文档中维护重复清单。
+3. **严禁替代运行时 `ClrEnum`**：脚本值域仅用于上游签名为 `string` 或原始数字（如 `int`）的参数、属性与集合元素；凡上游为真实 CLR 枚举（如 `GridScreenName`、`ItemIconRecognitionMode`、`TemplateMatchModes`、`RecognitionTypes`），必须使用 `ClrEnum<Name>`（见 [ADR 0003](./0003-clearscript-745-interop-model.md)），绝不降级为脚本值域。
+4. **成对名单与排序纪律**：
    - `AvatarName` 与 `CombatAvatarNameEn` 必须与 `combat_avatar.json` 的 `name` / `nameEn` 字段（不含 `alias`）一一对应、保持相同相对顺序；增量同步时不得无故重排既有联合顺序，以保持清晰可审查的 `git diff`。
    - 特殊哨兵字面量（如 `"未知角色"`、`"根据提升指南选择秘境"`、`"自动"`、`""`）按各域既有约定置顶或置底并附中文注释说明语义。
-4. **准入与排除边界**：
-   - **适合建域**：脚本可达 + 有可核对上游真源（JSON / CSV / C# 常量或 switch 分支）+ 单值或集合元素。
-   - **不适合建域**：自由文本、文件路径、用户自定义队伍名、整段策略 DSL 字符串（如 `teamNames`、`actionSchedulerByCd`）、YOLO 模型分类输出标签（如 `classifyAvatarName`）以及真实 CLR 枚举。
+5. **准入与排除边界**：
+   - **适合建域**：脚本可达 + 有可核对上游真源（JSON / CSV / C# 常量或 switch 分支）+ 离散单值或集合元素。
+   - **不适合建域**：自由文本、文件路径、用户自定义队伍名、连续数值区间、整段策略 DSL 字符串（如 `teamNames`、`actionSchedulerByCd`）、YOLO 模型分类输出标签（如 `classifyAvatarName`）以及真实 CLR 枚举。
 
 ## 理由与实测依据
 
@@ -82,10 +85,10 @@ BetterGI 脚本运行时存在两类高度依赖开发体验（IDE 自动补全�
 - **正面后果**：
   - 无论脚本是否编写 `settings.ts`，全局 `settings` 均开箱即用（默认 `Record<string, unknown>`），忠实反映 BetterGI 运行时注入行为；同时支持通过纯全局 `ScriptSettingsRegistry` 接口注册获得精确强类型字段，完全兼容严格 `@typescript-eslint` 规则集（零 `no-namespace`、零 `no-empty-object-type`）。
   - `index.d.ts` 维持纯粹的入口加载与再导出定位，不承载具体业务类型定义。
-  - 全部 42 个字符串域集中于 `src/domains/`，增量同步上游 JSON/CSV/C# 常量时无需在数十个业务文件间跳转搜索。
+  - 全部脚本值域集中于 `src/domains/`，增量同步上游 JSON/CSV/C# 常量时无需在数十个业务文件间跳转搜索。
   - `SoloTaskName` / `RealtimeTriggerName` 与 `SoloTaskConfigMap` / `RealtimeTriggerConfigMap` 清晰解耦，避免 `domains/` 与 `BetterGenshinImpact/` 之间产生循环依赖。
 - **维护约束**：
-  - 每次新增脚本字符串域须同步完成四步：① 在 `src/domains/<group>.d.ts` 定义并注明真源与 `@since`；② 确认经 `src/domains/index.d.ts` 再导出；③ 挂接到对应 BetterGI 成员签名；④ 更新 `AGENTS.md` 中的脚本字符串域真源清单。
+  - 每次新增脚本值域须同步完成三步：① 在 `src/domains/<group>.d.ts` 定义并按 `// 来源：上游 <路径>` 注明真源、保留开放回退与 `@since`；② 确认经 `src/domains/index.d.ts` 再导出；③ 挂接到对应 BetterGI 成员签名。
   - 消费方若需为 `settings` 附加精确字段类型，应通过 `declare global { interface ScriptSettingsRegistry { settings: GlobalSettings; } }` 注册，不再使用 `namespace` 或重复声明 `var settings`。
 
 ## 否决方案

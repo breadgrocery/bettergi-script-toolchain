@@ -1,9 +1,6 @@
 import type { ClrEnum, ClrHostType, ClrList } from "../../../../Microsoft/ClearScript";
-import type {
-  AvatarName,
-  CombatAvatarNameEn,
-  CombatAvatarWeaponCode
-} from "../../../../domains/genshin";
+import type { CombatAvatarNameEn, CombatAvatarWeaponCode } from "../../../../domains/combat";
+import type { AvatarName } from "../../../../domains/genshin";
 
 /**
  * 角色元素类型枚举

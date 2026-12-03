@@ -1,6 +1,7 @@
 import type { ClrArray } from "../../../../Microsoft/ClearScript/collections";
 import type { ClrObject } from "../../../../Microsoft/ClearScript/primitives";
 import type { Mat } from "../../../../OpenCvSharp/Mat";
+import type { ImageResizeInterpolation } from "../../../../domains/io";
 
 /**
  * 受限工作区文件访问（路径限脚本根目录，写入受白名单与大小限制）
@@ -76,7 +77,7 @@ export interface LimitedFile extends ClrObject {
     path: string,
     width: number,
     height: number,
-    interpolation?: 0 | 1 | 2 | 3 | 4 | 5 | (number & {})
+    interpolation?: ImageResizeInterpolation
   ): Mat;
   /**
    * 同步写入文本到文件

@@ -3,7 +3,7 @@ import type {
   CombatStrategyName,
   OnlyPickEliteDropsMode,
   PartySlotIndex
-} from "../../../domains/tasks";
+} from "../../../domains/combat";
 
 /**
  * 战斗索敌使用的伤害数字识别模式

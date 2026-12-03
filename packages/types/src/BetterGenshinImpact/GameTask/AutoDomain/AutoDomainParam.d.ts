@@ -1,11 +1,7 @@
 import type { ClrArray, ClrHostType, ClrList } from "../../../Microsoft/ClearScript";
-import type {
-  ArtifactStar,
-  CombatStrategyName,
-  DomainName,
-  ResinName,
-  SundaySelectedValue
-} from "../../../domains/tasks";
+import type { CombatStrategyName } from "../../../domains/combat";
+import type { ArtifactStar, DomainName, ResinName } from "../../../domains/genshin";
+import type { SundaySelectedValue, TrainingGuideRunPreference } from "../../../domains/tasks";
 import type { BaseTaskParam } from "../Model/BaseTaskParam";
 
 /**
@@ -113,7 +109,7 @@ export interface AutoDomainParam extends BaseTaskParam {
    * 合成加成偏好：`0` 预留加成、`1` 忽略加成，默认 `0`（继承全局配置）
    * @since 0.67.0
    */
-  trainingGuideRunPreference: number;
+  trainingGuideRunPreference: TrainingGuideRunPreference;
   /**
    * 合成加成预留百分比（钳制至 `0`–`20`），默认 `7`（继承全局配置）
    * @since 0.67.0

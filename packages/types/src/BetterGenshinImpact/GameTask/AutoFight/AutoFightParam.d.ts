@@ -4,7 +4,7 @@ import type {
   OnlyPickEliteDropsMode,
   PartySlotIndex,
   StrategyFileKind
-} from "../../../domains/tasks";
+} from "../../../domains/combat";
 import type { BaseTaskParam } from "../Model/BaseTaskParam";
 import type { AutoFightConfig, DamageNumberRecognitionMode } from "./AutoFightConfig";
 

@@ -9,6 +9,7 @@ import type {
   MapMatchMethod,
   MapName
 } from "../../../../domains/genshin";
+import type { FishingTimePolicy } from "../../../../domains/tasks";
 import type { NavigationInstance } from "../../../GameTask/AutoPathing/NavigationInstance";
 import type { CraftMaterialResult } from "../../../GameTask/Common/Job/CraftMaterialTask";
 
@@ -274,7 +275,7 @@ export interface Genshin extends ClrObject {
    * @param fishingTimePolicy 时段策略（`0` 全天 / `1` 白天 / `2` 夜晚 / `3` 不调），默认 `0`
    * @since 0.43.1
    */
-  autoFishing(fishingTimePolicy?: 0 | 1 | 2 | 3 | (number & {})): Promise<void>;
+  autoFishing(fishingTimePolicy?: FishingTimePolicy): Promise<void>;
   /**
    * 重新登录原神
    * @since 0.44.3
