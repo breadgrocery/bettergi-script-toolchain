@@ -1,30 +1,30 @@
 import fs from "fs-extra";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
-import {
-  HKEY,
-  type RegistryStringEntry,
-  RegistryValueType,
-  enumerateValuesSafe
-} from "registry-js";
 
 export const getInstallPath = (() => {
+  let resolved = false;
   let installPath: string | undefined = undefined;
   return () => {
-    if (installPath) return installPath;
+    if (resolved) return installPath;
+    resolved = true;
 
-    const subkey = "Software\\Classes\\BetterGI\\shell\\open\\command";
+    if (process.platform !== "win32") return undefined;
+
+    const subkey = "HKCU\\Software\\Classes\\BetterGI\\shell\\open\\command";
     try {
-      const values = enumerateValuesSafe(HKEY.HKEY_CURRENT_USER, subkey);
-
-      // 查找默认值（名称为空字符串的条目）
-      const defaultEntry = values.find(
-        v => v.name === "" && v.type === RegistryValueType.REG_SZ
-      ) as RegistryStringEntry | undefined;
-      if (!defaultEntry?.data) return undefined;
-
-      const match = defaultEntry.data.match(
-        /[a-zA-Z]:\\(?:[^\/:*?"<>|\r\n]+\\)*[^\/:*?"<>|\r\n]*/g
+      const output = execFileSync(
+        "cmd.exe",
+        ["/d", "/c", `chcp 65001>nul && reg.exe query ${subkey} /ve`],
+        {
+          encoding: "utf-8",
+          windowsHide: true
+        }
       );
+      const value = output.match(/REG_SZ\s+(.+)/)?.[1]?.trim();
+      if (!value) return undefined;
+
+      const match = value.match(/[a-zA-Z]:\\(?:[^\/:*?"<>|\r\n]+\\)*[^\/:*?"<>|\r\n]*/g);
       installPath = match?.[0] && path.dirname(match[0]);
     } catch (err) {
       console.warn(`⚠️ Error reading registry path: ${subkey}: ${err}`);
