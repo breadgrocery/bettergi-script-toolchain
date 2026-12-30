@@ -5,7 +5,7 @@ import { pinyin } from "pinyin-pro";
 export const sha256 = (str: string) => {
   return crypto
     .createHash("sha256")
-    .update(path.relative(process.cwd(), str))
+    .update(path.relative(process.cwd(), str).replace(/\\/g, "/"))
     .digest("hex")
     .slice(0, 12);
 };

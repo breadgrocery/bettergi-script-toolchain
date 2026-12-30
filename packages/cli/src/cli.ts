@@ -28,6 +28,9 @@ import PostBuildProcessor from "./plugins/post-build-processor.js";
       PostBuildProcessor(manager) // 构建后处理
     ],
     treeshake: config.treeshake,
+    optimization: {
+      inlineConst: false
+    },
     checks: {
       couldNotCleanDirectory: false,
       bundlerTimings: false

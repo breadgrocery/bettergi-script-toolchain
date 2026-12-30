@@ -10,12 +10,9 @@ export const parseImportSource = (source: string, importer: string) => {
   return { specifier, queryString, query: new URLSearchParams(queryString), file };
 };
 
-/** 统一为正斜杠相对路径 */
-export const toPosixPath = (value: string) => value.replace(/\\/g, "/");
-
 /** 计算资源在产物中的相对路径与绝对路径 */
 export const resolveEmittedPaths = (outDir: string, baseDir: string, file: string) => {
-  const rel = toPosixPath(`${baseDir}/${hashFile(file)}`);
+  const rel = `${baseDir}/${hashFile(file)}`.replace(/\\/g, "/");
   const abs = path.join(outDir, rel);
   return { rel, abs };
 };
@@ -34,10 +31,12 @@ export const ensureExists = (ctx: PluginContext, file: string) => {
 
 /** 将 virtual 模块对应的源文件/目录复制到产物目录 */
 export const copyEmittedAssets = (ctx: PluginContext, moduleId: string) => {
+  const copied = new Set<string>();
   for (const id of ctx.getModuleIds()) {
     if (!isVirtualId(id, moduleId)) continue;
     const meta = ctx.getModuleInfo(id)?.meta;
-    if (!meta) continue;
+    if (!meta || copied.has(meta.abs)) continue;
+    copied.add(meta.abs);
     fs.copySync(meta.file, meta.abs);
   }
 };

@@ -108,10 +108,7 @@ export const parseBuildConfig = async (context: Context): Promise<BuildConfig> =
   };
 
   // Tree Shaking
-  const treeshake = config.treeshake ?? {
-    moduleSideEffects: false,
-    propertyReadSideEffects: false
-  };
+  const treeshake = config.treeshake ?? true;
 
   // 启用脚本压缩
   const minify = config.minify ?? false;
