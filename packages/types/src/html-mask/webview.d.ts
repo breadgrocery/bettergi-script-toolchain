@@ -19,7 +19,7 @@ export interface HtmlMaskWebViewMessage {
  */
 export interface HtmlMaskWebView {
   /**
-   * 向脚本侧发起请求并等待响应
+   * 向脚本侧发起请求并等待响应（无内置超时，等待 `htmlMask.respond()` 返回匹配 `requestId` 的响应）
    * @param url 消息路径
    * @param data 请求载荷，省略或为 falsy 值时按 `{}` 发送
    * @since 0.61.0
@@ -27,7 +27,7 @@ export interface HtmlMaskWebView {
   request(url: string, data?: unknown): Promise<HtmlMaskWebViewMessage>;
 
   /**
-   * 接收脚本推送的消息回调（非 JSON 时传原始字符串；带 `requestId` 且返回非 `undefined` 时自动回传响应）
+   * 接收脚本推送的消息回调（非 JSON 时传原始字符串；当 `msg.requestId` 存在且返回值不为 `undefined` 时，自动等待 `Promise.resolve(result)` 并回传 `/__response__`）
    * @since 0.61.0
    */
   onMessage: ((msg: HtmlMaskWebViewMessage | string) => unknown) | null;
@@ -51,6 +51,13 @@ export interface ChromeWebView {
    * @since 0.61.0
    */
   addEventListener(type: "message", listener: (event: { data: string }) => void): void;
+  /**
+   * 移除宿主推送的消息事件监听
+   * @param type 事件类型（固定 `"message"`）
+   * @param listener 注册时的消息事件回调
+   * @since 0.61.0
+   */
+  removeEventListener(type: "message", listener: (event: { data: string }) => void): void;
 }
 
 declare global {

@@ -158,7 +158,7 @@ export type MapName =
   | "MoonCanon" // 霜月
   | (string & {});
 
-// 来源：上游 GameTask/Common/Map/Maps/Base/MapTypes.cs 与 GameTask/AutoBoss/AutoBossData.cs
+// 来源：上游 GameTask/Common/Map/Maps/Base/MapTypes.cs 与 GameTask/AutoBoss/Assets/AutoBossRoutes.json
 /**
  * 国家名称
  * @since 0.43.1
@@ -215,7 +215,7 @@ export type CraftMaterialType =
  */
 export type CraftBonusType = "概率返还素材" | "概率额外产出" | (string & {});
 
-// 来源：上游 GameTask/AutoBoss/AutoBossData.cs 的 CountryToBosses 扁平列表（启动时经 IsSupportedBoss 校验）
+// 来源：上游 GameTask/AutoBoss/Assets/AutoBossRoutes.json（经 AutoBossData.CountryToBosses 暴露，启动时经 IsSupportedBoss 校验）
 /**
  * 自动首领讨伐支持的 Boss 名称
  * @since 0.62.0
@@ -274,6 +274,7 @@ export type BossName =
   | "嵌合翼骏狮"
   | "游雪的护刃"
   | "浪涛锚定者"
+  | "嵌合海盘兽"
   | "" // 未指定
   | (string & {});
 
@@ -322,6 +323,7 @@ export type DomainName =
   | "荒坠的圣迹"
   | "逆悬的冰河"
   | "妄念的创痕"
+  | "影蚀的遗伤"
   | "" // 未指定
   | (string & {});
 

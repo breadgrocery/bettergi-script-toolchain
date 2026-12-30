@@ -112,7 +112,7 @@ export interface AutoSkipConfig extends ClrObject {
   autoHangoutEventEnabled: boolean;
   /**
    * 自动邀约分支角色，默认 `""`（未指定）
-   * @since unreleased
+   * @since 0.68.0
    */
   autoHangoutCharacterChoose: HangoutCharacter;
   /**

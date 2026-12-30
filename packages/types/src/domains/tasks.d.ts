@@ -78,7 +78,7 @@ export type PictureInPictureSourceType =
 // 来源：上游 GameTask/AutoSkip/Assets/hangout.json 顶层角色名键列表
 /**
  * 自动邀约支持的角色名称
- * @since unreleased
+ * @since 0.68.0
  */
 export type HangoutCharacter =
   | "琳妮特"

@@ -3,7 +3,9 @@ import type { ClrDisposable, ClrObject } from "../../../../Microsoft/ClearScript
 import type { ClrJsonElement } from "../../../../System/Text/Json/JsonElement";
 
 /**
- * HTML 遮罩通信消息结构
+ * HTML 遮罩通信消息结构（对应宿主侧 `HtmlMask.Message`）
+ *
+ * `receive` / `poll` 返回其序列化后的 `{ url, data, requestId? }` JSON 字符串，`pollAll` 返回对应的 JSON 数组字符串；`requestId` 为 `null` 时序列化会省略该字段（`JsonIgnoreCondition.WhenWritingNull`）
  * @since 0.61.0
  */
 export interface HtmlMaskMessage extends ClrObject {
@@ -90,7 +92,7 @@ export interface HtmlMask extends ClrObject, ClrDisposable {
    * 单向推送消息到 HTML
    * @param windowId 目标窗口 ID
    * @param url 消息路径
-   * @param jsonData JSON 数据字符串
+   * @param jsonData JSON 数据字符串（空白串按 `null` 处理，非合法 JSON 按纯文本字符串包装）
    * @since 0.61.0
    */
   send(windowId: string, url: string, jsonData: string): void;
@@ -98,19 +100,19 @@ export interface HtmlMask extends ClrObject, ClrDisposable {
   /**
    * 响应 HTML 发起的 `window.htmlMask.request` 请求
    * @param windowId 窗口 ID
-   * @param requestId 来自 `receive` / `poll` / `pollAll` 的请求 ID
-   * @param jsonData 合法 JSON 响应字符串
+   * @param requestId 来自 `receive` / `poll` / `pollAll` 消息信封中的请求 ID
+   * @param jsonData JSON 数据字符串（空白串按 `null` 处理，非合法 JSON 按纯文本字符串包装）
    * @since 0.62.0
    */
   respond(windowId: string, requestId: string, jsonData: string): void;
 
   /**
-   * 发送请求到 HTML 并等待响应
+   * 发送请求到 HTML 并等待响应（脚本停止时抛出取消异常）
    * @param windowId 目标窗口 ID
    * @param url 接口路径
-   * @param jsonData JSON 数据字符串
+   * @param jsonData JSON 数据字符串（空白串按 `null` 处理，非合法 JSON 按纯文本字符串包装）
    * @param timeoutMs 超时时间（毫秒），默认 `0`（无限等待）
-   * @returns 响应 JSON 字符串，超时或窗口关闭时为 `null`
+   * @returns 响应 `data` 的 JSON 字符串（无数据时为 `"null"`），超时或窗口关闭时为 `null`
    * @since 0.61.0
    */
   request(
@@ -121,10 +123,10 @@ export interface HtmlMask extends ClrObject, ClrDisposable {
   ): Promise<string | null>;
 
   /**
-   * 等待接收来自 HTML 的一条消息
+   * 等待接收来自 HTML 的一条消息（脚本停止时抛出取消异常）
    * @param windowId 窗口 ID
    * @param timeoutMs 超时时间（毫秒），默认 `0`（无限等待）
-   * @returns 消息 JSON 字符串，超时或窗口关闭时为 `null`
+   * @returns `{ url, data, requestId? }` 信封 JSON 字符串，超时或窗口关闭时为 `null`
    * @since 0.61.0
    */
   receive(windowId: string, timeoutMs?: number): Promise<string | null>;
@@ -132,7 +134,7 @@ export interface HtmlMask extends ClrObject, ClrDisposable {
   /**
    * 非阻塞轮询来自 HTML 的一条消息
    * @param windowId 窗口 ID
-   * @returns 消息 JSON 字符串，队列为空时为 `null`
+   * @returns `{ url, data, requestId? }` 信封 JSON 字符串，队列为空时为 `null`
    * @since 0.61.0
    */
   poll(windowId: string): string | null;
@@ -140,7 +142,7 @@ export interface HtmlMask extends ClrObject, ClrDisposable {
   /**
    * 批量获取来自 HTML 的全部消息
    * @param windowId 窗口 ID
-   * @returns 消息数组的 JSON 字符串
+   * @returns `{ url, data, requestId? }` 信封数组的 JSON 字符串，队列为空时为 `"[]"`
    * @since 0.61.0
    */
   pollAll(windowId: string): string;
