@@ -16,4 +16,4 @@ pnpm create @bettergi/script@latest
 
 然后按照提示操作，完成搭建！
 
-> 提示：创建过程中输入的内容，后续可以在 `package.json` 或 `bettergi.config.ts` 文件中进行修改。
+> 提示：创建过程中输入的内容，后续可以在 `package.json`、`bettergi.config.ts` 或 `manifest.json` 中进行修改。

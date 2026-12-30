@@ -1,6 +1,6 @@
 {
   "name": "@bettergi/create-script",
-  "version": "0.2.22",
+  "version": "0.3.0",
   "description": "搭建您的第一个 BetterGI 脚本项目",
   "type": "module",
   "author": "Bread Grocery<https://github.com/breadgrocery>",
@@ -20,14 +20,15 @@
   "files": [
     "bin",
     "dist",
-    "template",
-    "template/.gitignore",
-    "template/.gitattributes"
+    "template"
   ],
   "keywords": [
     "bettergi",
     "template"
   ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "tsc && node bin/create-script.js",
     "build": "rimraf dist && tsc",
@@ -35,12 +36,14 @@
   },
   "dependencies": {
     "@clack/prompts": "^1.9.1",
+    "commander": "^15.1.0",
+    "es-toolkit": "^1.54.0",
+    "filenamify": "^7.0.3",
     "fs-extra": "^11.4.1",
-    "git-config": "^0.0.7"
+    "package-manager-detector": "^1.11.0"
   },
   "devDependencies": {
     "@types/fs-extra": "^11.0.4",
-    "@types/git-config": "^0.0.32",
     "@types/node": "24.x",
     "rimraf": "^6.1.7",
     "typescript": "6.x"

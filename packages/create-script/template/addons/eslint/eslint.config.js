@@ -4,7 +4,7 @@ import tseslint from "typescript-eslint";
 
 export default defineConfig(
   {
-    ignores: ["dist/**", "node_modules/", "bettergi.config.*"]
+    ignores: ["dist/**", "node_modules/", "bettergi.config.*", "eslint.config.*"]
   },
   eslint.configs.recommended,
   tseslint.configs.recommendedTypeChecked,

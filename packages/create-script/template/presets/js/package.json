@@ -1,0 +1,8 @@
+{
+  "name": "my-script",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@bettergi/types": "^0.2.3"
+  }
+}

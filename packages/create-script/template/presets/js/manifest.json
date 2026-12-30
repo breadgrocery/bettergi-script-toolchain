@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "name": "MyScript",
+  "version": "0.1.0",
+  "bgi_version": "0.54.0",
+  "description": "My BetterGI script project",
+  "authors": [],
+  "main": "main.js",
+  "settings_ui": "settings.json"
+}

@@ -1,0 +1,11 @@
+{
+  "include": ["main.js", "./src/**/*.js"],
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2024", "ES2025.Collection", "ES2025.Iterator"],
+    "skipLibCheck": true,
+    "types": ["@bettergi/types"]
+  }
+}

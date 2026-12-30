@@ -28,4 +28,4 @@
 
 ## 🐛 问题反馈
 
-[{{author}}]({{authorLink}})
+{{authorText}}
