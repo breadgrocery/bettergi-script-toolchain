@@ -181,7 +181,6 @@ export default defineConfig({
     "target": "ESNext",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "esModuleInterop": true,
     "declaration": false,
     "lib": ["ES2022"],
     "skipLibCheck": true,

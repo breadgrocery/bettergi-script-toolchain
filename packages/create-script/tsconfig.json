@@ -6,11 +6,11 @@
     "target": "ESNext",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "esModuleInterop": true,
     "declaration": false,
     "skipLibCheck": true,
     "strict": true,
     "removeComments": false,
-    "noEmitOnError": true
+    "noEmitOnError": true,
+    "types": ["node"]
   }
 }
