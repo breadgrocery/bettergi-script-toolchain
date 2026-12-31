@@ -59,7 +59,7 @@ import PostBuildProcessor from "./plugins/post-build-processor.js";
       topLevelVar: false, // ESM 顶层不使用 var 声明
       minifyInternalExports: false, // 禁用导出重命名
       cleanDir: true, // 清理输出目录
-      keepNames: true // 保留原始函数和类名
+      keepNames: false // 不注入 __name 运行时辅助函数
     }
   };
 
